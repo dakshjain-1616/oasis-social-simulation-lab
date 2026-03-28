@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+venv/
+env/
+ENV/
+
+# Packaging
+*.egg-info/
+dist/
+build/
+*.egg
+*.whl
+MANIFEST
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Output files — keep committed examples, ignore generated runs
+outputs/*.json
+outputs/*.png
+outputs/*.pdf
+outputs/*.csv
+outputs/*.txt
+!outputs/simulation_results.json
+!outputs/report.md
+!outputs/summary.txt
+
+# Reports directory
+reports/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

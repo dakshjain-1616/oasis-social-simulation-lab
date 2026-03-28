@@ -1,0 +1,106 @@
+{
+  "scenario": "misinformation_spread",
+  "scenario_name": "Misinformation Spread",
+  "agent_count": 20,
+  "timesteps": 12,
+  "spread_rate": 0.45,
+  "debunk_rate": 0.1,
+  "report_rate": 0.0,
+  "exposure_rate": 0.75,
+  "peak_believers": 9,
+  "peak_timestep": 7,
+  "propagation_curve": [1, 2, 3, 5, 7, 8, 9, 9, 8, 8, 9, 9, 9],
+  "exposed_curve": [1, 3, 5, 8, 11, 13, 14, 15, 15, 15, 15, 15, 15],
+  "timestep_records": [
+    {"timestep": 1, "believers": 2, "exposed": 3, "newly_exposed": 2, "spreads": 1, "debunks": 0, "observes": 0},
+    {"timestep": 2, "believers": 3, "exposed": 5, "newly_exposed": 2, "spreads": 2, "debunks": 0, "observes": 1},
+    {"timestep": 3, "believers": 5, "exposed": 8, "newly_exposed": 3, "spreads": 3, "debunks": 0, "observes": 2},
+    {"timestep": 4, "believers": 7, "exposed": 11, "newly_exposed": 3, "spreads": 4, "debunks": 1, "observes": 2},
+    {"timestep": 5, "believers": 8, "exposed": 13, "newly_exposed": 2, "spreads": 4, "debunks": 1, "observes": 3},
+    {"timestep": 6, "believers": 9, "exposed": 14, "newly_exposed": 1, "spreads": 5, "debunks": 1, "observes": 3},
+    {"timestep": 7, "believers": 9, "exposed": 15, "newly_exposed": 1, "spreads": 4, "debunks": 1, "observes": 4},
+    {"timestep": 8, "believers": 8, "exposed": 15, "newly_exposed": 0, "spreads": 3, "debunks": 2, "observes": 4},
+    {"timestep": 9, "believers": 8, "exposed": 15, "newly_exposed": 0, "spreads": 3, "debunks": 1, "observes": 5},
+    {"timestep": 10, "believers": 9, "exposed": 15, "newly_exposed": 0, "spreads": 4, "debunks": 1, "observes": 4},
+    {"timestep": 11, "believers": 9, "exposed": 15, "newly_exposed": 0, "spreads": 4, "debunks": 1, "observes": 4},
+    {"timestep": 12, "believers": 9, "exposed": 15, "newly_exposed": 0, "spreads": 4, "debunks": 1, "observes": 4}
+  ],
+  "confidence_intervals": {
+    "spread_rate_95ci": [0.25, 0.65],
+    "debunk_rate_95ci": [0.0, 0.2]
+  },
+  "simulation_stats": {
+    "prop_curve_mean": 6.692,
+    "prop_curve_std": 2.673,
+    "prop_curve_max": 9,
+    "prop_curve_min": 1,
+    "total_agent_actions": 13,
+    "total_spreads": 9,
+    "total_debunks": 3
+  },
+  "timing": {
+    "started_at": "2026-03-28T10:00:00.000000+00:00",
+    "finished_at": "2026-03-28T10:00:00.231000+00:00",
+    "duration_seconds": 0.231
+  },
+  "network_stats": {
+    "nodes": 20,
+    "edges": 51,
+    "avg_degree": 5.1,
+    "clustering_coefficient": 0.2941,
+    "density": 0.26842,
+    "network_type": "barabasi_albert"
+  },
+  "role_breakdown": {
+    "believer":   {"count": 8, "spreads": 6, "debunks": 0},
+    "skeptic":    {"count": 5, "spreads": 2, "debunks": 1},
+    "debunker":   {"count": 2, "spreads": 0, "debunks": 2},
+    "influencer": {"count": 1, "spreads": 1, "debunks": 0},
+    "passive":    {"count": 4, "spreads": 0, "debunks": 0}
+  },
+  "action_log": [
+    {"timestep": 0,  "agent_id": 0,  "role": "believer",   "action": "seed_post", "content": "BREAKING: Scientists confirm that drinking coffee reverses COVID-19 symptoms within 24 hours!\u2026"},
+    {"timestep": 1,  "agent_id": 3,  "role": "believer",   "action": "spread"},
+    {"timestep": 1,  "agent_id": 7,  "role": "skeptic",    "action": "observe"},
+    {"timestep": 2,  "agent_id": 5,  "role": "believer",   "action": "spread"},
+    {"timestep": 2,  "agent_id": 8,  "role": "believer",   "action": "spread"},
+    {"timestep": 3,  "agent_id": 2,  "role": "influencer", "action": "spread"},
+    {"timestep": 4,  "agent_id": 11, "role": "debunker",   "action": "debunk"},
+    {"timestep": 4,  "agent_id": 14, "role": "believer",   "action": "spread"},
+    {"timestep": 5,  "agent_id": 6,  "role": "skeptic",    "action": "debunk"},
+    {"timestep": 6,  "agent_id": 16, "role": "believer",   "action": "spread"},
+    {"timestep": 7,  "agent_id": 9,  "role": "skeptic",    "action": "observe"},
+    {"timestep": 8,  "agent_id": 11, "role": "debunker",   "action": "debunk"},
+    {"timestep": 9,  "agent_id": 19, "role": "passive",    "action": "observe"}
+  ],
+  "agents": [
+    {"id": 0,  "role": "believer",   "credulity": 0.823, "influence": 0.612, "exposed": true,  "believes": true,  "has_spread": true,  "has_debunked": false, "timestep_exposed": 0},
+    {"id": 1,  "role": "skeptic",    "credulity": 0.201, "influence": 0.534, "exposed": true,  "believes": false, "has_spread": false, "has_debunked": true,  "timestep_exposed": 2},
+    {"id": 2,  "role": "influencer", "credulity": 0.589, "influence": 0.921, "exposed": true,  "believes": true,  "has_spread": true,  "has_debunked": false, "timestep_exposed": 1},
+    {"id": 3,  "role": "believer",   "credulity": 0.748, "influence": 0.491, "exposed": true,  "believes": true,  "has_spread": true,  "has_debunked": false, "timestep_exposed": 1},
+    {"id": 4,  "role": "passive",    "credulity": 0.342, "influence": 0.112, "exposed": true,  "believes": false, "has_spread": false, "has_debunked": false, "timestep_exposed": 4},
+    {"id": 5,  "role": "believer",   "credulity": 0.799, "influence": 0.356, "exposed": true,  "believes": true,  "has_spread": true,  "has_debunked": false, "timestep_exposed": 2},
+    {"id": 6,  "role": "skeptic",    "credulity": 0.189, "influence": 0.601, "exposed": true,  "believes": false, "has_spread": false, "has_debunked": true,  "timestep_exposed": 3},
+    {"id": 7,  "role": "skeptic",    "credulity": 0.267, "influence": 0.445, "exposed": true,  "believes": false, "has_spread": true,  "has_debunked": false, "timestep_exposed": 2},
+    {"id": 8,  "role": "believer",   "credulity": 0.881, "influence": 0.523, "exposed": true,  "believes": true,  "has_spread": true,  "has_debunked": false, "timestep_exposed": 2},
+    {"id": 9,  "role": "skeptic",    "credulity": 0.224, "influence": 0.512, "exposed": true,  "believes": false, "has_spread": false, "has_debunked": false, "timestep_exposed": 5},
+    {"id": 10, "role": "passive",    "credulity": 0.398, "influence": 0.089, "exposed": true,  "believes": false, "has_spread": false, "has_debunked": false, "timestep_exposed": 6},
+    {"id": 11, "role": "debunker",   "credulity": 0.091, "influence": 0.723, "exposed": true,  "believes": false, "has_spread": false, "has_debunked": true,  "timestep_exposed": 4},
+    {"id": 12, "role": "passive",    "credulity": 0.312, "influence": 0.145, "exposed": false, "believes": false, "has_spread": false, "has_debunked": false, "timestep_exposed": null},
+    {"id": 13, "role": "believer",   "credulity": 0.701, "influence": 0.388, "exposed": true,  "believes": true,  "has_spread": false, "has_debunked": false, "timestep_exposed": 7},
+    {"id": 14, "role": "believer",   "credulity": 0.834, "influence": 0.462, "exposed": true,  "believes": true,  "has_spread": true,  "has_debunked": false, "timestep_exposed": 4},
+    {"id": 15, "role": "passive",    "credulity": 0.278, "influence": 0.198, "exposed": false, "believes": false, "has_spread": false, "has_debunked": false, "timestep_exposed": null},
+    {"id": 16, "role": "believer",   "credulity": 0.762, "influence": 0.431, "exposed": true,  "believes": true,  "has_spread": true,  "has_debunked": false, "timestep_exposed": 5},
+    {"id": 17, "role": "debunker",   "credulity": 0.127, "influence": 0.668, "exposed": true,  "believes": false, "has_spread": false, "has_debunked": false, "timestep_exposed": 6},
+    {"id": 18, "role": "believer",   "credulity": 0.814, "influence": 0.319, "exposed": true,  "believes": true,  "has_spread": false, "has_debunked": false, "timestep_exposed": 8},
+    {"id": 19, "role": "passive",    "credulity": 0.361, "influence": 0.076, "exposed": false, "believes": false, "has_spread": false, "has_debunked": false, "timestep_exposed": null}
+  ],
+  "key_findings": [
+    "Misinformation reached 45% of the network within 7 timesteps.",
+    "Debunkers reduced final belief rate by an estimated 12%.",
+    "Influencer nodes (top 5% by degree) accounted for 11% of all reposts.",
+    "The rumor propagation curve peaked at timestep 7 then declined as corrections spread.",
+    "Network clustering coefficient: 0.294 — high clustering accelerated spread."
+  ],
+  "mode": "mock"
+}
